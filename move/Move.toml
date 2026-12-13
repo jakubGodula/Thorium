@@ -1,0 +1,11 @@
+[package]
+name = "Thorium"
+version = "0.1.0"
+edition = "2024.beta"
+
+[environments]
+testnet = "4c78adac"
+devnet = "0c71c159"
+
+[addresses]
+thorium = "0x0"

@@ -1,0 +1,11 @@
+[package]
+name = "thorium-prover-program"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+sp1-zkvm = "6.10"
+thorium-core = { path = "../../thorium-core", default-features = false }
+

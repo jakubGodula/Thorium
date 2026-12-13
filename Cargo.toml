@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "thorium-core",
+    "thorium-prover",
+    "thorium-agent",
+    "thorium-control",
+]
+exclude = [
+    "thorium-prover/program",
+    "thorium-ebpf",
+]

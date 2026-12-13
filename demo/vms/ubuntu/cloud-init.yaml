@@ -1,0 +1,34 @@
+#cloud-config
+hostname: thorium-ubuntu-demo
+users:
+  - name: thorium
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: thorium
+
+package_update: true
+packages:
+  - linux-tools-common
+  - linux-tools-generic
+  - openssl
+  - jq
+  - curl
+
+runcmd:
+  - mkdir -p /etc/thorium /run/thorium /opt/thorium/bin
+  - |
+    if [ ! -f /etc/thorium/ws-cert.pem ]; then
+      openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+        -keyout /etc/thorium/ws-key.pem -out /etc/thorium/ws-cert.pem \
+        -days 30 -nodes -subj "/CN=thorium-ubuntu-demo"
+      chmod 600 /etc/thorium/ws-key.pem
+    fi
+  - |
+    if ! grep -q "ima_policy=tcb" /etc/default/grub; then
+      sed -i 's/GRUB_CMDLINE_LINUX_DEFAULT="\([^"]*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 lsm=landlock,lockdown,yama,integrity,apparmor,bpf ima_policy=tcb"/' /etc/default/grub
+      update-grub
+    fi
+  - ufw allow 9443/tcp || true
+  - ufw allow 8443/tcp || true
+

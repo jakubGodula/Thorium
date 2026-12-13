@@ -1,0 +1,10 @@
+{
+  "network": "testnet",
+  "packageId": "0xc629614428f2620226f0485b0e5e149850eb8561fca688eeb68f0e6236bf668c",
+  "accessRegistryId": "0xa69f01a363628ef748e37a69d1d388921278d6f9920b5def91b9f36291872633",
+  "accessAdminCapId": "0x93a52f60dd6d1e72db887ac5aadecd294eb7257b3e460146fa82827692a0ea86",
+  "globalRegistryId": "0x8be73216b51a6044dc33fb5fdc0a1663339f3e3b09b20318cfd1e1c79487f14b",
+  "verifierConfigId": "0xa06cba4fd9a5c4f5b6268fc5ef6a09cd1c847c869eff1e07269d2f83d0ec14f7",
+  "sharedProverPoolId": "0x3ba2aad4c330ef15f7266c867ad81112cac3e107de583f025d1d781fe94e8e4f",
+  "xdrConfigId": "0x5830c84eb5d6fc0bc3e2c2a82e3bdf1d5d9babd3f57571dfa10aaefbef69c76e"
+}

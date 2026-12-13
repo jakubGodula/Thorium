@@ -1,0 +1,20 @@
+[Unit]
+Description=Thorium Zero-Knowledge XDR Endpoint Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/thorium-agent --config /etc/thorium/agent.toml
+Restart=on-failure
+RestartSec=5
+User=root
+# Harden filesystem & key access (eBPF LSM requires CAP_BPF/CAP_SYS_ADMIN)
+UMask=0077
+ProtectHome=read-only
+PrivateTmp=true
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target
+

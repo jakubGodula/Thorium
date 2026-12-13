@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <!-- Outer Top Chevron -->
+  <polygon points="37,70 128,18 219,70 194,85 128,47 62,85" fill="#2563EB" />
+
+  <!-- Outer Left Rim + Facets -->
+  <polygon points="34,76 60,91 60,168 124,205 124,235 34,183" fill="#2563EB" />
+  <polygon points="34,76 60,91 60,118" fill="#38BDF8" />
+  <polygon points="104,193 124,205 124,235" fill="#06B6D4" />
+
+  <!-- Outer Right Rim + Facets -->
+  <polygon points="222,76 222,183 132,235 132,205 196,168 196,91" fill="#0EA5E9" />
+  <polygon points="222,76 196,91 196,118" fill="#67E8F9" />
+  <polygon points="152,193 132,205 132,235" fill="#67E8F9" />
+
+  <!-- Inner Top Facets (above T crossbar) -->
+  <polygon points="66,89 128,54 128,89" fill="#67E8F9" />
+  <polygon points="128,54 190,89 128,89" fill="#06B6D4" />
+
+  <!-- Inner Left Block (left of T stem) -->
+  <polygon points="64,114 112,114 112,193 64,165" fill="#06B6D4" />
+
+  <!-- Inner Right Block (right of T stem) -->
+  <polygon points="144,114 192,114 192,165 144,193" fill="#22D3EE" />
+</svg>
+

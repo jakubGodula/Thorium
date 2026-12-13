@@ -1,0 +1,32 @@
+#cloud-config
+hostname: thorium-alma-demo
+users:
+  - name: thorium
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: thorium
+
+packages:
+  - bpftool
+  - openssl
+  - jq
+  - curl
+  - grubby
+
+runcmd:
+  - mkdir -p /etc/thorium /run/thorium /opt/thorium/bin
+  - |
+    if [ ! -f /etc/thorium/ws-cert.pem ]; then
+      openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+        -keyout /etc/thorium/ws-key.pem -out /etc/thorium/ws-cert.pem \
+        -days 30 -nodes -subj "/CN=thorium-alma-demo"
+      chmod 600 /etc/thorium/ws-key.pem
+    fi
+  - |
+    # Enable BPF LSM and IMA TCB policy in GRUB (requires reboot if newly applied)
+    grubby --update-kernel=ALL --args="lsm=lockdown,yama,integrity,selinux,bpf ima_policy=tcb"
+  - firewall-cmd --permanent --add-port=9443/tcp || true
+  - firewall-cmd --permanent --add-port=8443/tcp || true
+  - firewall-cmd --reload || true
+
