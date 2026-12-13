@@ -12,10 +12,37 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Thorium
+        uses: actions/checkout@v4
+        with:
+          path: thorium
+
+      - name: Checkout thorium-db (private)
+        uses: actions/checkout@v4
+        with:
+          repository: jakubGodula/thorium-db
+          path: thorium-db
+          token: ${{ secrets.THORIUM_PRIVATE_DEPS_TOKEN }}
+
+      - name: Checkout thorium-ml (private)
+        uses: actions/checkout@v4
+        with:
+          repository: jakubGodula/thorium-ml
+          path: thorium-ml
+          token: ${{ secrets.THORIUM_PRIVATE_DEPS_TOKEN }}
+
+      - name: Checkout thorium-zk-gpu (private)
+        uses: actions/checkout@v4
+        with:
+          repository: jakubGodula/thorium-zk-gpu
+          path: thorium-zk-gpu
+          token: ${{ secrets.THORIUM_PRIVATE_DEPS_TOKEN }}
+
       - uses: dtolnay/rust-toolchain@stable
+
       - name: Run workspace unit tests
-        run: cargo test -p thorium-core -p thorium-prover -p thorium-agent
+        working-directory: thorium
+        run: cargo test -p thorium-core -p thorium-prover -p thorium-agent -p thorium-control
 
   web-ui:
     runs-on: ubuntu-latest
@@ -25,4 +52,3 @@ jobs:
       - run: bun install
       - run: bun run check
       - run: bun run build
-
